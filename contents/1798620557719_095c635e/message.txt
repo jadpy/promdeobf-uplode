@@ -1,0 +1,218 @@
+local function kb(pw, YV)
+    local Q5 = 1
+    if YV == 0 then
+        Q5 = 0
+    end
+    local eA = Q5 + pw - 1
+    local fg = {  }
+    local mF = {  }
+    function mF.yF(NP, U8, V7)
+        U8 = U8 or Q5
+        V7 = V7 or eA
+        local xa = { TR = V7 - U8 + 1 }
+        for St = U8, V7 do
+            xa[St - U8 + 1] = fg[St]
+        end
+        return xa
+    end
+    function mF.D_(t9, m4, ds)
+        m4 = m4 or Q5
+        ds = ds or eA
+        return table.unpack(fg, m4, ds)
+    end
+    function mF.Yz(Xs, Xf, l5)
+        Xf = Xf or Q5
+        l5 = l5 or eA
+        for Gw = Xf, l5 do
+            fg[Gw] = nil
+        end
+    end
+    return setmetatable({  }, { __index = function(jX, wS)
+        local um = mF[wS]
+        if um ~= nil then
+            return um
+        end
+        return fg[wS]
+    end, __newindex = function(K1, ym, hJ)
+        fg[ym] = hJ
+    end, __len = function()
+        return pw
+    end })
+end
+local Bz
+local EH = table.create(276)
+local Pn = 0
+local function Hx()
+    local FV, pm, zJ, XO
+    local Dl = buffer.create(4)
+    FV, pm, zJ, XO = string.byte("fart", 1, 4)
+    buffer.writeu32(Dl, 0, bit32.bor(FV, bit32.lshift(pm, 8), bit32.lshift(zJ, 16), bit32.lshift(XO, 24)))
+    return buffer.tostring(Dl) == "fart"
+end
+Bz, Hx = pcall(Hx)
+if not Bz or Hx == false then
+    Pn = 1434518699
+end
+Hx = function()
+    return pcall(function()
+        if buffer.len(buffer.create(4)) ~= 4 then
+            return false
+        end
+    end) == false
+end
+Bz, Hx = pcall(Hx)
+if not Bz or Hx == false then
+    Pn = bit32.bxor(Pn, 1623172234)
+end
+Hx = function()
+    local function SH(XZ)
+        return bit32.band(XZ, ({ 4294967295 })[1])
+    end
+    return SH(5000000000) == 705032704 and true
+end
+Bz, Hx = pcall(Hx)
+if not Bz or Hx == false then
+    Pn = bit32.bxor(Pn, 1284893093)
+end
+Hx = function()
+    local Ri = { setmetatable }
+    Ri[1] = Ri[1]({ 1, 2, 3 }, { __index = function()
+        return 0
+    end, __newindex = function()
+        error("attempt to write to a read-only table")
+    end, __tostring = function()
+        return "1, 2, 3, 10"
+    end })
+    local function mr()
+        Ri[1][10] = 1
+    end
+    return Ri[1][10] == 0 and Ri[1][1] == 1 and tostring(Ri[1]) == "1, 2, 3, 10" and getmetatable(Ri[1]) ~= nil and pcall(mr) == false
+end
+Bz, Hx = pcall(Hx)
+if not Bz or Hx == false then
+    Pn = bit32.bxor(Pn, 926790205)
+end
+Hx = function()
+    local I2, RO
+    local nc = { print, error, setclipboard, getgenv, bit32.bxor, buffer.create }
+    do
+        local go = nc
+        local K0 = type(go)
+        if K0 == "table" then
+            local iE = getmetatable(go)
+            local XM = iE and iE.__iter
+            if XM then
+                local rE, zS, vw = XM(go)
+                nc = rE
+                I2 = zS
+                RO = vw
+            else
+                nc = next
+                I2 = go
+                RO = nil
+            end
+        elseif K0 == "userdata" then
+            local HD = getmetatable(go)
+            local j4 = HD and HD.__iter
+            if j4 then
+                local Jr, gQ, kL = j4(go)
+                nc = Jr
+                I2 = gQ
+                RO = kL
+            else
+                error("attempt to iterate over a userdata value")
+            end
+        elseif K0 ~= "function" then
+            error("attempt to iterate over a " .. K0 .. " value")
+        end
+    end
+    do
+        local dV, B4 = nc(I2, RO)
+        if not dV then
+            dA = 12
+        else
+            dA = 3
+        end
+    end
+end
+Bz, Hx = pcall(Hx)
+if not Bz or Hx == false then
+    Pn = bit32.bxor(Pn, 1270208108)
+end
+Hx = function()
+    return utf8.char(72, 105) == "Hi" and #utf8.char(8364) == 3 and utf8.char() == ""
+end
+Bz, Hx = pcall(Hx)
+if not Bz or Hx == false then
+    Pn = bit32.bxor(Pn, 1540988882)
+end
+if Pn ~= 0 then
+    error("attempt to index a nil value", 0)
+end
+Pn = { 241, 21, 2996, 1 }
+EH[63] = 2089106695
+Pn[5] = bit32.bxor(EH[63], 0)
+Pn[6] = 2
+EH[83] = 582118405
+Pn[7] = bit32.bxor(EH[83], 0)
+Pn[8] = 3
+Pn[9] = 1177373255
+Pn[10] = 0
+Pn[11] = 2147483647
+Pn[12] = 54
+EH[151] = 2
+Pn[13] = 6 + bit32.bxor(EH[151], 0)
+EH[158] = 587265590
+Pn[14] = bit32.bxor(EH[158], 0)
+Pn[15] = 820769134
+Pn[16] = 1765775935
+Pn[17] = 41592427
+Pn[18] = 2559
+Pn[19] = 590
+do
+    local Ld = ew(202)
+    local ng = 20
+    for j = 1, Ld.__n do
+        Pn[ng] = Ld[j]
+        ng = ng + 1
+    end
+end
+local Ko = {  }
+EH[229] = 1
+EH[230] = 1
+local Un = mV(XV("ݳ\133ʈ\178\155\152ժ\162\223܋\176Ņ\150\179\155ݹ\177Ҙ\185\207Ԡ\171", Pn[1]), Pn[2])
+local Ru = {  }
+EH[248] = 1
+EH[249] = 1
+Ru[Pn[5]] = Pn[4]
+EH[254] = Pn[7]
+Ru[EH[254]] = Pn[6]
+EH[258] = Pn[9]
+Ru[EH[258]] = Pn[8]
+EH[262] = function(qS, ...)
+    return math.round(Pn[4] / qS)
+end
+EH[263] = function(uI, ...)
+    return uI * 100
+end
+EH[265] = Pn[10]
+EH[275] = function(...)
+    local function Og(Mw, ...)
+        local yn = Pn
+        if not ((not Mw and yn[14] or yn[15]) ~= yn[14]) then
+            error("CRASH")
+        end
+    end
+    Og((function(...)
+        local y8 = Pn
+        if (not (y8[19] < y8[20] or not (y8[18] == y8[18])) and y8[16] or y8[17]) ~= y8[16] then
+            return false
+        end
+        return true
+    end)())
+    local function vs(Rm, ...) end
+    vs("Initialized at line " .. Pn[12] .. " seed=" .. math.random(EH[265], Pn[11]))
+    return { apiKey = Un, cooldown = 2 + (2 + Pn[3]), inputs = Ru, buffer = kb(Pn[13]) }
+end
+Ko.Init = EH[275]
+return Ko
