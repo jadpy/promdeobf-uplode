@@ -1,0 +1,129 @@
+local r1 = {  }
+local r2 = 1
+local bxor = bit32.bxor
+__BIAS_UNK_OP(1184032820, 5, 8, 10)
+bit32.bxor(1544439386, 1544439386)
+r1[bxor()] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r16 = bit32.rshift
+local r17 = bit32.lshift(21, 2)
+r16 = r16(r17, 2)
+__BIAS_UNK_OP(1184032820, 15, 16, 23)
+r1[r15 - 131] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r25 = bit32.bor
+local r27 = bit32.band
+bit32.bnot(1837315674)
+r27()
+r1[r25()] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+__BIAS_UNK_OP(1184032820, 39, 40, 42)
+r1[r39] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r43 = bit32.bor
+local r45 = bit32.band
+bit32.bnot(22902380)
+r45()
+r1[r43()] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+__BIAS_UNK_OP(1184032820, 55, 56, 58)
+r1[r55] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+__BIAS_UNK_OP(1184032820, 61, 62, 64)
+r1[r61] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r68 = bit32.rshift
+local r69 = bit32.lshift(0, 5)
+r68 = r68(r69, 5)
+__BIAS_UNK_OP(1184032820, 65, 66, 68)
+r1[r65] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r75 = bit32.bxor
+local r76 = bit32.bxor(582118405, 920387826)
+r1[r75(r76, 920387826)] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r82 = bit32.bxor
+local r83 = bit32.bxor
+local r84 = bit32.bxor
+local r85 = bit32.bxor(3, 971977907)
+r1[r82(r83(r84(r85, 971977907), 1818528356), 1818528356)] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+__BIAS_UNK_OP(1184032820, 95, 96, 98)
+r1[r95] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r99 = bit32.rshift
+local r100 = bit32.lshift
+local r101 = bit32.rshift
+local r102 = bit32.lshift(0, 7)
+r1[r99(r100(r101(r102, 7), 6), 6)] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+r1[2147483647] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+__BIAS_UNK_OP(1184032820, 117, 118, 120)
+__BIAS_UNK_OP(1184032820, 116, 117, 121)
+r1[r116 - 91] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r123 = bit32.bor
+local r124 = bit32.band
+local r125 = bit32.bxor
+local r126 = bit32.bxor(8, 1740782778)
+r124 = r124(r125(r126, 1740782778), 976235312)
+r125 = bit32.band
+bit32.bnot(976235312)
+r125()
+r1[r123()] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r141 = bit32.bxor
+bit32.bxor(1497062348, 1497062348)
+r1[r141()] = 1
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r148 = bit32.bxor
+bit32.bxor(1679045036, 1679045036)
+r1[r148()] = r2
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r155 = bit32.bxor
+local r156 = bit32.bxor(2008649652, 1374989502)
+r1[r155(r156, 1374989502)] = r2
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r162 = bit32.bxor
+bit32.bxor(1360007347, 1360007347)
+r1[r162()] = r2
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r169 = bit32.bxor
+local r170 = bit32.bxor
+bit32.bxor(1502763454, 1502763454)
+r170 = r170()
+bit32.bxor(1784659557, 1784659557)
+r1[r169()] = r2
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r184 = bit32.bor
+local r186 = bit32.band
+bit32.bnot(1418535253)
+r186()
+r184 = r184()
+__BIAS_UNK_OP(1184032820, 183, 184, 196)
+r1[r183 - 940] = r2
+__BIAS_UNK_OP(1184032820, 2, 2, 3)
+local r198 = {  }
+__xozmcj(__ibpbbk(__lqrcfu("\180\141\183ҿɱ\195܏ǉ۰\188\128\183ٍ\177\180\152\146\205Ø\151\166\154\140"), r1[1]), r1[2])
+local r209 = bit32.bor
+local r210 = bit32.band
+local r211 = bit32.bor
+local r213 = bit32.band
+bit32.bnot(r1[4])
+r213()
+r210 = r210(r211(), r1[5])
+r211 = bit32.band
+bit32.bnot(r1[5])
+r211()
+r209 = r209()
+local r239 = {  }
+r239[r1[6]] = r1[7]
+r239[r1[8]] = r1[9]
+r239[r1[10]] = r1[11]
+__BIAS_UNK_OP(1870030156, 254, 1, 0)
+__BIAS_UNK_OP(1870030156, 255, 2, 0)
+__supadg(r1[15])
+__BIAS_UNK_OP(1870030156, 267, 3, 0)
+r198[r267] = r21
+return r198
