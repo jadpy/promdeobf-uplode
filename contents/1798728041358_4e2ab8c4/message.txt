@@ -1,0 +1,508 @@
+local LogService = game:GetService("LogService")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local MAX_LOGS = 500
+local MAX_QUEUE = 2000
+local BATCH_PER_FRAME = 10
+local TOGGLE_KEYCODE = Enum.KeyCode.RightControl
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local FrameCorner = Instance.new("UICorner")
+local FrameStroke = Instance.new("UIStroke")
+local TitleBar = Instance.new("Frame")
+local TitleCorner = Instance.new("UICorner")
+local TitleText = Instance.new("TextLabel")
+local ToggleButton = Instance.new("TextButton")
+local ButtonCorner = Instance.new("UICorner")
+local ButtonStroke = Instance.new("UIStroke")
+local LogContainer = Instance.new("ScrollingFrame")
+local UIListLayout = Instance.new("UIListLayout")
+local UIPadding = Instance.new("UIPadding")
+local ButtonContainer = Instance.new("Frame")
+local ClearButton = Instance.new("TextButton")
+local ClearCorner = Instance.new("UICorner")
+local CopyButton = Instance.new("TextButton")
+local CopyCorner = Instance.new("UICorner")
+if syn and syn.protect_gui then
+    syn.protect_gui(ScreenGui)
+    ScreenGui.Parent = game:GetService("CoreGui")
+elseif gethui then
+    ScreenGui.Parent = gethui()
+else
+    ScreenGui.Parent = game:GetService("CoreGui")
+end
+ScreenGui.Name = "LuauModernLogger_Gui"
+ScreenGui.ResetOnSpawn = false
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(24, 24, 28)
+MainFrame.BorderSizePixel = 0
+MainFrame.Position = UDim2.new(0.05, 0, 0.3, 0)
+MainFrame.Size = UDim2.new(0, 420, 0, 320)
+MainFrame.Active = true
+MainFrame.Draggable = true
+FrameCorner.CornerRadius = UDim.new(0, 10)
+FrameCorner.Parent = MainFrame
+FrameStroke.Color = Color3.fromRGB(45, 45, 50)
+FrameStroke.Thickness = 1
+FrameStroke.Parent = MainFrame
+TitleBar.Name = "TitleBar"
+TitleBar.Parent = MainFrame
+TitleBar.BackgroundColor3 = Color3.fromRGB(32, 32, 38)
+TitleBar.BorderSizePixel = 0
+TitleBar.Size = UDim2.new(1, 0, 0, 40)
+TitleCorner.CornerRadius = UDim.new(0, 10)
+TitleCorner.Parent = TitleBar
+TitleText.Name = "TitleText"
+TitleText.Parent = TitleBar
+TitleText.BackgroundTransparency = 1
+TitleText.Position = UDim2.new(0, 15, 0, 0)
+TitleText.Size = UDim2.new(1, -60, 1, 0)
+TitleText.Font = Enum.Font.GothamBold
+TitleText.Text = "CONSOLE MONITOR"
+TitleText.TextColor3 = Color3.fromRGB(230, 230, 235)
+TitleText.TextSize = 13
+TitleText.TextXAlignment = Enum.TextXAlignment.Left
+local TitleFix = Instance.new("Frame")
+TitleFix.BackgroundColor3 = Color3.fromRGB(32, 32, 38)
+TitleFix.BorderSizePixel = 0
+TitleFix.Position = UDim2.new(0, 0, 0, 30)
+TitleFix.Size = UDim2.new(1, 0, 0, 10)
+TitleFix.ZIndex = 0
+TitleFix.Parent = TitleBar
+local FilterToggleButton = Instance.new("TextButton")
+local FilterToggleCorner = Instance.new("UICorner")
+FilterToggleButton.Name = "FilterToggleButton"
+FilterToggleButton.Parent = TitleBar
+FilterToggleButton.BackgroundColor3 = Color3.fromRGB(45, 45, 52)
+FilterToggleButton.BorderSizePixel = 0
+FilterToggleButton.Position = UDim2.new(1, -36, 0.5, -12)
+FilterToggleButton.Size = UDim2.new(0, 24, 0, 24)
+FilterToggleButton.Font = Enum.Font.GothamBold
+FilterToggleButton.Text = "..."
+FilterToggleButton.TextColor3 = Color3.fromRGB(230, 230, 235)
+FilterToggleButton.TextSize = 14
+FilterToggleButton.ZIndex = 2
+FilterToggleCorner.CornerRadius = UDim.new(0, 6)
+FilterToggleCorner.Parent = FilterToggleButton
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Parent = ScreenGui
+ToggleButton.BackgroundColor3 = Color3.fromRGB(32, 32, 38)
+ToggleButton.BorderSizePixel = 0
+ToggleButton.Position = UDim2.new(0, 15, 0.5, -20)
+ToggleButton.Size = UDim2.new(0, 90, 0, 38)
+ToggleButton.Font = Enum.Font.GothamBold
+ToggleButton.Text = "CLOSE"
+ToggleButton.TextColor3 = Color3.fromRGB(230, 230, 235)
+ToggleButton.TextSize = 12
+ButtonCorner.CornerRadius = UDim.new(0, 8)
+ButtonCorner.Parent = ToggleButton
+ButtonStroke.Color = Color3.fromRGB(55, 55, 60)
+ButtonStroke.Thickness = 1
+ButtonStroke.Parent = ToggleButton
+LogContainer.Name = "LogContainer"
+LogContainer.Parent = MainFrame
+LogContainer.Active = true
+LogContainer.BackgroundColor3 = Color3.fromRGB(18, 18, 22)
+LogContainer.BorderSizePixel = 0
+LogContainer.Position = UDim2.new(0, 12, 0, 52)
+LogContainer.Size = UDim2.new(1, -24, 1, -108)
+LogContainer.CanvasSize = UDim2.new(0, 0, 0, 0)
+LogContainer.ScrollBarThickness = 4
+LogContainer.ScrollBarImageColor3 = Color3.fromRGB(60, 60, 65)
+local LogCorner = Instance.new("UICorner")
+LogCorner.CornerRadius = UDim.new(0, 6)
+LogCorner.Parent = LogContainer
+UIListLayout.Parent = LogContainer
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.Padding = UDim.new(0, 6)
+UIPadding.Parent = LogContainer
+UIPadding.PaddingTop = UDim.new(0, 8)
+UIPadding.PaddingBottom = UDim.new(0, 8)
+UIPadding.PaddingLeft = UDim.new(0, 10)
+UIPadding.PaddingRight = UDim.new(0, 10)
+local AdvancedPanel = Instance.new("Frame")
+local AdvancedPanelCorner = Instance.new("UICorner")
+local AdvancedPanelStroke = Instance.new("UIStroke")
+AdvancedPanel.Name = "AdvancedPanel"
+AdvancedPanel.Parent = MainFrame
+AdvancedPanel.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
+AdvancedPanel.BorderSizePixel = 0
+AdvancedPanel.Position = UDim2.new(0, 12, 0, 52)
+AdvancedPanel.Size = UDim2.new(1, -24, 0, 132)
+AdvancedPanel.Visible = false
+AdvancedPanel.ZIndex = 5
+AdvancedPanelCorner.CornerRadius = UDim.new(0, 6)
+AdvancedPanelCorner.Parent = AdvancedPanel
+AdvancedPanelStroke.Color = Color3.fromRGB(50, 50, 56)
+AdvancedPanelStroke.Thickness = 1
+AdvancedPanelStroke.Parent = AdvancedPanel
+local SearchBox = Instance.new("TextBox")
+local SearchBoxCorner = Instance.new("UICorner")
+local SearchBoxPadding = Instance.new("UIPadding")
+SearchBox.Name = "SearchBox"
+SearchBox.Parent = AdvancedPanel
+SearchBox.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+SearchBox.BorderSizePixel = 0
+SearchBox.Position = UDim2.new(0, 8, 0, 8)
+SearchBox.Size = UDim2.new(1, -16, 0, 28)
+SearchBox.Font = Enum.Font.RobotoMono
+SearchBox.PlaceholderText = "Search logs..."
+SearchBox.Text = ""
+SearchBox.ClearTextOnFocus = false
+SearchBox.TextColor3 = Color3.fromRGB(230, 230, 235)
+SearchBox.PlaceholderColor3 = Color3.fromRGB(120, 120, 126)
+SearchBox.TextSize = 12
+SearchBox.TextXAlignment = Enum.TextXAlignment.Left
+SearchBox.ZIndex = 6
+SearchBoxCorner.CornerRadius = UDim.new(0, 5)
+SearchBoxCorner.Parent = SearchBox
+SearchBoxPadding.PaddingLeft = UDim.new(0, 8)
+SearchBoxPadding.Parent = SearchBox
+local FilterRow = Instance.new("Frame")
+local FilterRowLayout = Instance.new("UIListLayout")
+FilterRow.Name = "FilterRow"
+FilterRow.Parent = AdvancedPanel
+FilterRow.BackgroundTransparency = 1
+FilterRow.Position = UDim2.new(0, 8, 0, 44)
+FilterRow.Size = UDim2.new(1, -16, 0, 26)
+FilterRow.ZIndex = 6
+FilterRowLayout.Parent = FilterRow
+FilterRowLayout.FillDirection = Enum.FillDirection.Horizontal
+FilterRowLayout.Padding = UDim.new(0, 6)
+FilterRowLayout.SortOrder = Enum.SortOrder.LayoutOrder
+
+local function createChip(name, color, order)
+    local Chip = Instance.new("TextButton")
+    local ChipCorner = Instance.new("UICorner")
+    Chip.Name = name .. "Chip"
+    Chip.Parent = FilterRow
+    Chip.LayoutOrder = order
+    Chip.BackgroundColor3 = color
+    Chip.BorderSizePixel = 0
+    Chip.Size = UDim2.new(0, 50, 1, 0)
+    Chip.Font = Enum.Font.GothamBold
+    Chip.Text = name
+    Chip.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Chip.TextSize = 11
+    Chip.ZIndex = 6
+    ChipCorner.CornerRadius = UDim.new(0, 5)
+    ChipCorner.Parent = Chip
+    return Chip 
+end
+
+local PrintChip = createChip("PRINT", Color3.fromRGB(70, 70, 76), 1)
+local InfoChip = createChip("INFO", Color3.fromRGB(45, 95, 175), 2)
+local WarnChip = createChip("WARN", Color3.fromRGB(175, 135, 45), 3)
+local ErrorChip = createChip("ERROR", Color3.fromRGB(175, 55, 55), 4)
+local ActionsRow = Instance.new("Frame")
+local ActionsRowLayout = Instance.new("UIListLayout")
+ActionsRow.Name = "ActionsRow"
+ActionsRow.Parent = AdvancedPanel
+ActionsRow.BackgroundTransparency = 1
+ActionsRow.Position = UDim2.new(0, 8, 0, 76)
+ActionsRow.Size = UDim2.new(1, -16, 0, 26)
+ActionsRow.ZIndex = 6
+ActionsRowLayout.Parent = ActionsRow
+ActionsRowLayout.FillDirection = Enum.FillDirection.Horizontal
+ActionsRowLayout.Padding = UDim.new(0, 6)
+ActionsRowLayout.SortOrder = Enum.SortOrder.LayoutOrder
+
+local function createActionButton(text, color, width, order)
+    local Btn = Instance.new("TextButton")
+    local BtnCorner = Instance.new("UICorner")
+    Btn.Name = text:gsub("[^%w]", "") .. "Btn"
+    Btn.Parent = ActionsRow
+    Btn.LayoutOrder = order
+    Btn.BackgroundColor3 = color
+    Btn.BorderSizePixel = 0
+    Btn.Size = UDim2.new(0, width, 1, 0)
+    Btn.Font = Enum.Font.GothamBold
+    Btn.Text = text
+    Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Btn.TextSize = 11
+    Btn.ZIndex = 6
+    BtnCorner.CornerRadius = UDim.new(0, 5)
+    BtnCorner.Parent = Btn
+    return Btn 
+end
+
+local PauseButton = createActionButton("PAUSE", Color3.fromRGB(45, 95, 175), 64, 1)
+local AutoScrollButton = createActionButton("AUTO-SCROLL: ON", Color3.fromRGB(55, 135, 90), 140, 2)
+local ExportButton = createActionButton("EXPORT", Color3.fromRGB(90, 90, 98), 64, 3)
+local StatsLabel = Instance.new("TextLabel")
+StatsLabel.Name = "StatsLabel"
+StatsLabel.Parent = AdvancedPanel
+StatsLabel.BackgroundTransparency = 1
+StatsLabel.Position = UDim2.new(0, 8, 0, 108)
+StatsLabel.Size = UDim2.new(1, -16, 0, 16)
+StatsLabel.Font = Enum.Font.RobotoMono
+StatsLabel.Text = ""
+StatsLabel.TextColor3 = Color3.fromRGB(150, 150, 156)
+StatsLabel.TextSize = 10
+StatsLabel.TextXAlignment = Enum.TextXAlignment.Left
+StatsLabel.ZIndex = 6
+ButtonContainer.Name = "ButtonContainer"
+ButtonContainer.Parent = MainFrame
+ButtonContainer.BackgroundTransparency = 1
+ButtonContainer.Position = UDim2.new(0, 12, 1, -44)
+ButtonContainer.Size = UDim2.new(1, -24, 0, 32)
+ClearButton.Name = "ClearButton"
+ClearButton.Parent = ButtonContainer
+ClearButton.BackgroundColor3 = Color3.fromRGB(185, 65, 65)
+ClearButton.BorderSizePixel = 0
+ClearButton.Size = UDim2.new(0, 100, 1, 0)
+ClearButton.Font = Enum.Font.GothamBold
+ClearButton.Text = "CLEAR"
+ClearButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ClearButton.TextSize = 12
+ClearCorner.CornerRadius = UDim.new(0, 6)
+ClearCorner.Parent = ClearButton
+CopyButton.Name = "CopyButton"
+CopyButton.Parent = ButtonContainer
+CopyButton.BackgroundColor3 = Color3.fromRGB(55, 135, 90)
+CopyButton.BorderSizePixel = 0
+CopyButton.Position = UDim2.new(1, -100, 0, 0)
+CopyButton.Size = UDim2.new(0, 100, 1, 0)
+CopyButton.Font = Enum.Font.GothamBold
+CopyButton.Text = "COPY ALL"
+CopyButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+CopyButton.TextSize = 12
+CopyCorner.CornerRadius = UDim.new(0, 6)
+CopyCorner.Parent = CopyButton
+local LEVELS = {
+    [Enum.MessageType.MessageOutput] = {
+        name = "PRINT",
+        color = Color3.fromRGB(210, 210, 215),
+        prefix = "[PRINT] "
+    },
+    [Enum.MessageType.MessageInfo] = {
+        name = "INFO",
+        color = Color3.fromRGB(90, 165, 235),
+        prefix = "[INFO] "
+    },
+    [Enum.MessageType.MessageWarning] = {
+        name = "WARN",
+        color = Color3.fromRGB(240, 185, 75),
+        prefix = "[WARN] "
+    },
+    [Enum.MessageType.MessageError] = {
+        name = "ERROR",
+        color = Color3.fromRGB(235, 85, 85),
+        prefix = "[ERROR] "
+    }
+}
+local DEFAULT_LEVEL = {
+    name = "PRINT",
+    color = Color3.fromRGB(230, 230, 235),
+    prefix = "[-] "
+}
+local CHIP_COLORS = {
+    PRINT = Color3.fromRGB(70, 70, 76),
+    INFO = Color3.fromRGB(45, 95, 175),
+    WARN = Color3.fromRGB(175, 135, 45),
+    ERROR = Color3.fromRGB(175, 55, 55)
+}
+local pendingQueue = {}
+local isPaused = false
+local autoScroll = true
+local activeLevels = { PRINT = true, INFO = true, WARN = true, ERROR = true }
+local searchTerm = ""
+local totalCounts = { PRINT = 0, INFO = 0, WARN = 0, ERROR = 0 }
+local entryRefs = {}
+local lastRawMessage = nil
+local lastLevel = nil
+local lastEntryRef = nil
+local lastRepeatCount = 0
+local panelOpen = false
+local isOpen = true
+
+local function updateCanvasSize()
+    LogContainer.CanvasSize = UDim2.new(0, 0, 0, UIListLayout.AbsoluteContentSize.Y + 16) 
+end
+
+UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(updateCanvasSize)
+
+local function refreshStats()
+    StatsLabel.Text = string.format("P:%d  I:%d  W:%d  E:%d  |  shown:%d/%d  |  queue:%d", totalCounts.PRINT, totalCounts.INFO, totalCounts.WARN, totalCounts.ERROR, #entryRefs, MAX_LOGS, #pendingQueue) 
+end
+
+local function passesFilter(levelName, rawMessage)
+    if not activeLevels[levelName] then return false end
+    if searchTerm ~= "" and not string.find(string.lower(rawMessage), searchTerm, 1, true) then
+        return false
+    end
+    return true 
+end
+
+local function createEntryFrame(text, color)
+    local LogEntry = Instance.new("Frame")
+    local EntryCorner = Instance.new("UICorner")
+    local EntryText = Instance.new("TextLabel")
+    LogEntry.Name = "LogEntry"
+    LogEntry.Parent = LogContainer
+    LogEntry.BackgroundColor3 = Color3.fromRGB(28, 28, 34)
+    LogEntry.BorderSizePixel = 0
+    LogEntry.Size = UDim2.new(1, 0, 0, 26)
+    EntryCorner.CornerRadius = UDim.new(0, 4)
+    EntryCorner.Parent = LogEntry
+    EntryText.Name = "EntryText"
+    EntryText.Parent = LogEntry
+    EntryText.BackgroundTransparency = 1
+    EntryText.Position = UDim2.new(0, 8, 0, 0)
+    EntryText.Size = UDim2.new(1, -16, 1, 0)
+    EntryText.Font = Enum.Font.RobotoMono
+    EntryText.Text = text
+    EntryText.TextColor3 = color
+    EntryText.TextSize = 11
+    EntryText.TextXAlignment = Enum.TextXAlignment.Left
+    EntryText.ClipsDescendants = true
+    return LogEntry, EntryText 
+end
+
+local function renderMessage(raw, levelInfo)
+    totalCounts[levelInfo.name] = (totalCounts[levelInfo.name] or 0) + 1
+    local displayText = levelInfo.prefix .. raw
+    if lastRawMessage == raw and lastLevel == levelInfo.name and lastEntryRef then
+        lastRepeatCount += 1
+        lastEntryRef.text.Text = displayText .. " (x" .. lastRepeatCount .. ")"
+        return
+    end
+    lastRawMessage = raw
+    lastLevel = levelInfo.name
+    lastRepeatCount = 1
+    local frame, textLabel = createEntryFrame(displayText, levelInfo.color)
+    frame.Visible = passesFilter(levelInfo.name, raw)
+    local ref = {
+        frame = frame,
+        text = textLabel,
+        level = levelInfo.name,
+        raw = raw
+    }
+    table.insert(entryRefs, ref)
+    lastEntryRef = ref
+    if #entryRefs > MAX_LOGS then
+        local old = table.remove(entryRefs, 1)
+        old.frame:Destroy()
+    end
+    if autoScroll then
+        task.defer(function()
+            LogContainer.CanvasPosition = Vector2.new(0, math.max(0, LogContainer.AbsoluteCanvasSize.Y - LogContainer.AbsoluteWindowSize.Y)) 
+        end)
+    end 
+end
+
+LogService.MessageOut:Connect(function(message, messageType)
+    local levelInfo = LEVELS[messageType] or DEFAULT_LEVEL
+    table.insert(pendingQueue, { message = message, level = levelInfo })
+    if #pendingQueue > MAX_QUEUE then table.remove(pendingQueue, 1) end 
+end)
+RunService.Heartbeat:Connect(function()
+    if isPaused or #pendingQueue == 0 then return end
+    local processed = 0
+    while #pendingQueue > 0 and processed < BATCH_PER_FRAME do
+        local item = table.remove(pendingQueue, 1)
+        renderMessage(item.message, item.level)
+        processed += 1 
+    end
+    if processed > 0 then refreshStats() end 
+end)
+
+local function setMenuOpen(open)
+    isOpen = open
+    MainFrame.Visible = isOpen
+    if isOpen then
+        ToggleButton.Text = "CLOSE"
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(32, 32, 38)
+    else
+        ToggleButton.Text = "OPEN LOG"
+        ToggleButton.BackgroundColor3 = Color3.fromRGB(45, 95, 175)
+    end 
+end
+
+ToggleButton.MouseButton1Click:Connect(function() setMenuOpen(not isOpen) end)
+UserInputService.InputBegan:Connect(function(input, gameProcessedEvent)
+    if gameProcessedEvent then return end
+    if input.KeyCode == TOGGLE_KEYCODE then setMenuOpen(not isOpen) end 
+end)
+FilterToggleButton.MouseButton1Click:Connect(function()
+    panelOpen = not panelOpen
+    AdvancedPanel.Visible = panelOpen 
+end)
+
+local function bindChip(chip, levelName)
+    chip.MouseButton1Click:Connect(function()
+        activeLevels[levelName] = not activeLevels[levelName]
+        chip.BackgroundColor3 = activeLevels[levelName] and CHIP_COLORS[levelName] or Color3.fromRGB(45, 45, 50)
+        chip.TextTransparency = activeLevels[levelName] and 0 or 0.5
+        for _, ref in ipairs(entryRefs) do
+            if ref.level == levelName then
+                ref.frame.Visible = passesFilter(ref.level, ref.raw)
+            end 
+        end 
+    end) 
+end
+
+bindChip(PrintChip, "PRINT")
+bindChip(InfoChip, "INFO")
+bindChip(WarnChip, "WARN")
+bindChip(ErrorChip, "ERROR")
+SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
+    searchTerm = string.lower(SearchBox.Text)
+    for _, ref in ipairs(entryRefs) do
+        ref.frame.Visible = passesFilter(ref.level, ref.raw) 
+    end 
+end)
+PauseButton.MouseButton1Click:Connect(function()
+    isPaused = not isPaused
+    PauseButton.Text = isPaused and "RESUME" or "PAUSE"
+    PauseButton.BackgroundColor3 = isPaused and Color3.fromRGB(240, 185, 75) or Color3.fromRGB(45, 95, 175)
+    refreshStats() 
+end)
+AutoScrollButton.MouseButton1Click:Connect(function()
+    autoScroll = not autoScroll
+    AutoScrollButton.Text = autoScroll and "AUTO-SCROLL: ON" or "AUTO-SCROLL: OFF"
+    AutoScrollButton.BackgroundColor3 = autoScroll and Color3.fromRGB(55, 135, 90) or Color3.fromRGB(90, 90, 98) 
+end)
+ExportButton.MouseButton1Click:Connect(function()
+    local lines = {}
+    for _, ref in ipairs(entryRefs) do
+        table.insert(lines, ref.text.Text) 
+    end
+    local content = table.concat(lines, "\n")
+    if writefile then
+        local filename = "ConsoleLog_" .. os.date("%Y%m%d_%H%M%S") .. ".txt"
+        local ok, err = pcall(writefile, filename, content)
+        if not ok then warn("Failed to write log file: " .. tostring(err)) end
+    elseif setclipboard then
+        setclipboard(content)
+    elseif toclipboard then
+        toclipboard(content)
+    else
+        warn("Neither writefile nor a clipboard function is supported by this executor.")
+    end 
+end)
+ClearButton.MouseButton1Click:Connect(function()
+    for _, ref in ipairs(entryRefs) do
+        ref.frame:Destroy() 
+    end
+    entryRefs = {}
+    totalCounts = { PRINT = 0, INFO = 0, WARN = 0, ERROR = 0 }
+    lastRawMessage, lastLevel, lastEntryRef, lastRepeatCount = nil, nil, nil, 0
+    refreshStats() 
+end)
+CopyButton.MouseButton1Click:Connect(function()
+    local lines = {}
+    for _, ref in ipairs(entryRefs) do
+        table.insert(lines, ref.text.Text) 
+    end
+    local compiledLog = table.concat(lines, "\n")
+    if setclipboard then
+        setclipboard(compiledLog)
+    elseif toclipboard then
+        toclipboard(compiledLog)
+    else
+        warn("Clipboard function not supported in this executor.")
+    end 
+end)
+refreshStats()
